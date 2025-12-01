@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InLens | AR Skills Lens</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <noscript>
+    <div class="noscript">This demo requires JavaScript to render the skills overlays. Please enable it and reload.</div>
+  </noscript>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Recommendation</p>
+      <h1>Build on the open-source <span>Project North Star</span> headset and layer InLens skills overlays.</h1>
+      <p class="lede">Real-time, consent-first AR that reveals verified professional skills at conferences, job fairs, and concerts.</p>
+      <div class="hero__actions">
+        <button class="primary" id="demo-start">Start auto-scan</button>
+        <button class="ghost" id="demo-next">Next scan</button>
+        <button class="ghost" id="pilot-request">Request pilot</button>
+      </div>
+      <div class="cta-links">
+        <a class="link-chip" href="https://humbleapp.io/InLens/" target="_blank" rel="noopener noreferrer">Primary demo link</a>
+        <a class="link-chip" href="https://mindmatch.github.io/humble_website/InLens/" target="_blank" rel="noopener noreferrer">GitHub Pages mirror (Safari safe)</a>
+      </div>
+      <div class="badge">AI/LLM inference · Foundry ontology · Edge overlays</div>
+    </div>
+    <div class="hero__glass">
+      <div class="glass-frame">
+        <div class="glass-overlay">North Star + InLens SDK</div>
+      </div>
+      <p class="caption">Hackable, open hardware lens with on-device privacy controls.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <h3>Real-time AR-based skills discovery</h3>
+        <p>Edge pipeline runs detection, matching, and overlay rendering under 50ms. Works with face or badge targets.</p>
+        <div class="pill">On-device</div>
+      </article>
+      <article class="card">
+        <h3>Consent-based identity linking</h3>
+        <p>Verifiable QR/NFC badges plus short-range beacons ensure overlays appear only for opted-in attendees.</p>
+        <div class="pill">Privacy-first</div>
+      </article>
+      <article class="card">
+        <h3>User-controlled skills profile</h3>
+        <p>Attendees choose which skills to show, set visibility windows, and revoke access instantly.</p>
+        <div class="pill">User agency</div>
+      </article>
+      <article class="card">
+        <h3>AI inference + Foundry ontology</h3>
+        <p>Skills normalized to a shared ontology, deduped, and ranked with embeddings cached for low-latency matching.</p>
+        <div class="pill">Structured</div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div>
+        <h2>Mock data flow</h2>
+        <ol>
+          <li>Ingest LinkedIn + employer feeds into the vault.</li>
+          <li>Normalize to Foundry skills ontology.</li>
+          <li>Bundle signed, time-bounded skill cards to the lens.</li>
+          <li>Render overlays when consent token + target match.</li>
+        </ol>
+        <div class="controls">
+          <label class="switch">
+            <input type="checkbox" id="consent-toggle" checked>
+            <span class="slider"></span>
+          </label>
+          <span>Require consent token</span>
+        </div>
+      </div>
+      <div class="overlay">
+        <div class="overlay__header">
+          <div>
+            <h4 id="focus-name">Avery Patel</h4>
+            <p id="focus-role">XR Engineer · Venture-backed startup</p>
+          </div>
+          <span class="tag" id="consent-status">Consent: Yes</span>
+        </div>
+        <div class="overlay__meta">
+          <div class="meta-chip" id="overlay-confidence">Overlay confidence: 88%</div>
+          <div class="meta-chip" id="overlay-source">Sources: LinkedIn export · Employer attestation</div>
+          <div class="meta-chip" id="overlay-anchor">Trust anchor: NFC badge + signed token</div>
+        </div>
+        <ul class="skills" id="skills-list"></ul>
+        <div class="footnotes" id="overlay-footnote"></div>
+      </div>
+    </section>
+
+    <section class="use-cases">
+      <h2>Use cases</h2>
+      <div class="use-grid">
+        <div class="use-item">
+          <h4>Career fairs</h4>
+          <p>Reduce friction for talent matching while respecting attendee consent.</p>
+        </div>
+        <div class="use-item">
+          <h4>Concerts & festivals</h4>
+          <p>Artist and crew overlays for fan engagement and safety coordination.</p>
+        </div>
+        <div class="use-item">
+          <h4>Major conferences</h4>
+          <p>See who you are speaking with—headline skills, company, and verified achievements.</p>
+        </div>
+      </div>
+      <div class="demo-status">
+        <div class="pulse" id="scan-pulse"></div>
+        <div>
+          <p class="status-title">Live scan simulator</p>
+          <p class="status-detail" id="demo-status">Waiting to start…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>InLens · Open hardware friendly · Privacy by design</p>
+  </footer>
+
+  <div class="modal" id="pilot-modal" aria-hidden="true">
+    <div class="modal__content">
+      <button class="close" id="modal-close">×</button>
+      <h3>Pilot request</h3>
+      <p>We can run a 1,000–3,000 person pilot with NFC/QR badges and consent-by-default overlays.</p>
+      <ul>
+        <li>Edge bundle latency target: &lt; 50ms overlay.</li>
+        <li>Metrics: opt-in rate, overlay accuracy, trust score.</li>
+        <li>Partners: event organizer, legal, AV/network.</li>
+      </ul>
+      <button class="primary" id="pilot-confirm">Request intro</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
