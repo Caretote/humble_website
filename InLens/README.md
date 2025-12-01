@@ -1,8 +1,9 @@
 # InLens AR Skills Lens
 
 ## Recommendation & Open Source Starting Point
-- **Hardware platform**: Use the open-source **Project North Star** (Leap Motion) AR headset design as the reference. Its 3D-printable chassis, schematics, and permissive license make it the most complete, hackable starting point compared with closed devices like Meta Ray-Ban or Meta Quest headsets. Pair it with a compact compute module (e.g., Snapdragon XR2 dev board) and camera pair that supports real-time pose tracking.
+- **Hardware platform (open)**: Use the open-source **Project North Star** (Leap Motion) AR headset design as the reference. Its 3D-printable chassis, schematics, and permissive license make it the most complete, hackable starting point compared with closed devices like Meta Ray-Ban or Meta Quest headsets. Pair it with a compact compute module (e.g., Snapdragon XR2 dev board) and camera pair that supports real-time pose tracking.
 - **Rationale**: North Star is community-supported and mod-friendly. Commercial lenses such as Meta Ray-Ban, Rokid, and Xreal are not open source and restrict firmware or driver modification.
+- **Mass-consumer alternative (non-open)**: For immediate, shippable pilots, use a **consumer-friendly AR glasses stack** like **Xreal Air 2 Pro + Beam Pro** (USB-C/HDMI display-in, head-tracking via Beam) or **Rokid Max 2 + Rokid Station**. These are closed but widely available, comfortable, and work with phone or compute-pack rendering of the InLens overlays.
 - **Next-best alternatives**: If North Star build volume or BOM is an issue, consider **Tilt Five** (open-ish SDK, not open hardware) or **OpenAR** DIY headset projects; both are less complete than North Star but allow custom software stacks.
 
 ## Solution Overview

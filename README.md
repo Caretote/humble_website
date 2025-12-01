@@ -12,3 +12,11 @@ The InLens AR skills-visualization prototype lives in the [`InLens/`](InLens/) d
 ### Direct sources
 - Raw demo HTML: https://raw.githubusercontent.com/mindmatch/humble_website/main/InLens/index.html
 - Repository: https://github.com/mindmatch/humble_website
+
+## Caretote repository seed
+
+The full InLens codebase has been duplicated into [`Caretote/InLens`](Caretote/InLens/) so you can initialize a standalone repo under the `Caretote/` directory (e.g., `cd Caretote && git init && git add . && git commit -m "Initial import"`). This keeps the shipping demo code together for rapid push to your preferred remote.
+
+### Hardware guidance for pilots
+- **Open/hackable build**: Project North Star remains the recommended open hardware baseline.
+- **Mass-consumer option**: For immediate, comfortable field tests, use a consumer AR glasses stack such as **Xreal Air 2 Pro + Beam Pro** or **Rokid Max 2 + Rokid Station**. These are not open hardware but are widely available and support tethered rendering of the InLens overlays.
